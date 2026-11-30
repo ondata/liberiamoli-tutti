@@ -1,5 +1,6 @@
 ## 2026-11-30
 
+- `mit_scioperi.yml`, `cgsse.yml`: il 30/11 falliti in «Install dependencies»: con `python-version: '3.x'` (3.15) pip ha trovato di lxml 6.2.1 solo l'sdist (wheel cp315 caricata alle 04:38 UTC) e non è riuscito a compilarlo. Ora `astral-sh/setup-uv@v6` e `uv tool install --python 3.13` per `scrape-cli` e `yq`; tolto `scioperi/scripts/requirements.txt`.
 - `sbarchi-migranti/script/archivia_pdf.sh`: il run del 30/11 è fallito per un `Connection reset by peer` (curl exit 35) su uno dei ~180 PDF ricontrollati, che `--retry` non ritenta. Aggiunti `--retry-all-errors --retry-delay 5` alle due chiamate curl.
 
 ## 2026-11-11
