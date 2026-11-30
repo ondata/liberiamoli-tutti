@@ -31,7 +31,7 @@ data_da_testo() {
 }
 
 # lista dei PDF sulla pagina; se la pagina non risponde o non ha PDF, errore
-curl -fsSL --retry 3 "$URL" -o "$lavoro/pagina.html"
+curl -fsSL --retry 3 --retry-all-errors --retry-delay 5 "$URL" -o "$lavoro/pagina.html"
 grep -oE 'href="[^"]+\.pdf"' "$lavoro/pagina.html" | sed -E 's/^href="//;s/"$//' | sort -u >"$lavoro/url.txt"
 n_url="$(wc -l <"$lavoro/url.txt")"
 if [ "$n_url" -eq 0 ]; then
@@ -77,7 +77,7 @@ while read -r url; do
   condizione=()
   [ -n "$etag" ] && condizione=(-H "If-None-Match: \"$etag\"")
 
-  stato="$(curl -sS --retry 3 -D "$lavoro/header.txt" -o "$lavoro/file.pdf" -w '%{http_code}' "${condizione[@]}" "$url")"
+  stato="$(curl -sS --retry 3 --retry-all-errors --retry-delay 5 -D "$lavoro/header.txt" -o "$lavoro/file.pdf" -w '%{http_code}' "${condizione[@]}" "$url")"
 
   if [ "$stato" = "304" ]; then
     sha="${m_sha[$url]}"
