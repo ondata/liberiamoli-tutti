@@ -452,42 +452,42 @@
      "Data_Report": "2026-12-04",
      "Tipo": "forzati",
      "Anno": 2024,
-     "Fino_Al": null,
+     "Fino_Al": "2024-12-02",
      "Valore": 5053
     },
     {
      "Data_Report": "2026-12-04",
      "Tipo": "volontari assistiti",
      "Anno": 2024,
-     "Fino_Al": null,
+     "Fino_Al": "2024-12-02",
      "Valore": 253
     },
     {
      "Data_Report": "2026-12-04",
      "Tipo": "forzati",
      "Anno": 2025,
-     "Fino_Al": null,
+     "Fino_Al": "2025-12-02",
      "Valore": 5603
     },
     {
      "Data_Report": "2026-12-04",
      "Tipo": "volontari assistiti",
      "Anno": 2025,
-     "Fino_Al": null,
+     "Fino_Al": "2025-12-02",
      "Valore": 621
     },
     {
      "Data_Report": "2026-12-04",
      "Tipo": "forzati",
      "Anno": 2026,
-     "Fino_Al": null,
+     "Fino_Al": "2026-12-02",
      "Valore": 7142
     },
     {
      "Data_Report": "2026-12-04",
      "Tipo": "volontari assistiti",
      "Anno": 2026,
-     "Fino_Al": null,
+     "Fino_Al": "2026-12-02",
      "Valore": 1227
     },
     {
@@ -647,17 +647,17 @@
    ],
    "verifiche": [
     {
-     "colonna": "rimpatri 2024 al None",
+     "colonna": "rimpatri 2024 al 2024-12-02",
      "somma": 5306,
      "totale": 5306
     },
     {
-     "colonna": "rimpatri 2025 al None",
+     "colonna": "rimpatri 2025 al 2025-12-02",
      "somma": 6224,
      "totale": 6224
     },
     {
-     "colonna": "rimpatri 2026 al None",
+     "colonna": "rimpatri 2026 al 2026-12-02",
      "somma": 8369,
      "totale": 8369
     },

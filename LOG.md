@@ -1,3 +1,7 @@
+## 2026-12-07
+
+- `sbarchi-migranti/script/estrai.py`: il run del 07/12 è fallito nella validazione dei rimpatri: il PDF del 04/12 scrive «dal 1° gennaio al 2° dicembre 2026», con il «°» dopo il giorno, e la regex `PERIODO` non lo accettava, così `Fino_Al` restava vuoto su 6 righe. Ora `(\d{1,2})°?`. Rigenerata in locale l'estrazione in cache del 04/12 (cambiano solo le 6 date e le relative verifiche) e aggiunto il report del 04/12 ai CSV in `dati/`.
+
 ## 2026-11-30
 
 - `mit_scioperi.yml`, `cgsse.yml`: il 30/11 falliti in «Install dependencies»: con `python-version: '3.x'` (3.15) pip ha trovato di lxml 6.2.1 solo l'sdist (wheel cp315 caricata alle 04:38 UTC) e non è riuscito a compilarlo. Ora `astral-sh/setup-uv@v6` e `uv tool install --python 3.13` per `scrape-cli` e `yq`; tolto `scioperi/scripts/requirements.txt`.

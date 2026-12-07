@@ -249,7 +249,7 @@ MESE_RE = "|".join(MESI_NOMI)
 ANNO = re.compile(r"(20\d\d)\*?")
 NUM = r"\d{1,3}(?:\.\d{3})*|\d+"
 # "dal 1° gennaio al 26 ottobre 2026", "dal 1° gennaio all'11 giugno 2026"
-PERIODO = rf"dal 1° gennaio all?['’ ]\s*(\d{{1,2}}) ({MESE_RE}) (20\d\d)"
+PERIODO = rf"dal 1° gennaio all?['’ ]\s*(\d{{1,2}})°? ({MESE_RE}) (20\d\d)"
 
 
 def centro(parola):
