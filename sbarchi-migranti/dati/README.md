@@ -109,6 +109,8 @@ Il file è [`minori-non-accompagnati.csv`](https://raw.githubusercontent.com/ond
 
 Si tratta dei **rimpatri forzati** e dei **rimpatri volontari assistiti**, dal 1° gennaio fino a una data, per anno. Sono nel PDF dal report del 15 giugno 2026: l'anno in corso confrontato con lo stesso periodo dei due anni precedenti, e la serie annuale dal 2014.
 
+`forzati` riprende la voce «Rimpatri forzati» del Cruscotto del Ministero, così come è scritta. Quella voce non comprende solo gli allontanamenti eseguiti materialmente dall'amministrazione: in diversi anni include anche le ottemperanze autonome, cioè le partenze fatte da sé in adempimento di un ordine di allontanamento, senza accompagnamento. Nel 2025, per esempio, i 6.097 rimpatri forzati del Cruscotto sono 4.784 rimpatri eseguiti dall'amministrazione e 1.313 ottemperanze autonome; i 675 rimpatri volontari assistiti sono a parte. La scomposizione è nella [tabella 4 del report «Espulsioni 2026»](https://trattenuti.actionaid.it/wp-content/uploads/2026/10/Espulsioni-2026.pdf#page=41) di ActionAid Italia e Università di Bari (progetto Trattenuti), che nella pagina precedente (p. 40 del PDF) descrive anche le definizioni usate.
+
 Il file è [`rimpatri.csv`](https://raw.githubusercontent.com/ondata/liberiamoli-tutti/main/sbarchi-migranti/dati/rimpatri.csv), ed è composto dalle colonne descritte a seguire.
 
 | Nome colonna | Tipologia colonna | Descrizione colonna |

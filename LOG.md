@@ -1,3 +1,7 @@
+## 2026-12-09
+
+- `sbarchi-migranti/dati/README.md`: nella sezione «Rimpatri» aggiunta una nota su `forzati`, che riprende la voce del Cruscotto ministeriale e comprende anche le ottemperanze autonome. Per il 2025, secondo la tabella 4 del report ActionAid-Università di Bari «Espulsioni 2026», i 6.097 si dividono in 4.784 rimpatri forzati e 1.313 ottemperanze autonome. Verificato sul PDF del 04/12 (p. 8) e sul report (pp. 40-41 del PDF). Il CSV non cambia.
+
 ## 2026-12-07
 
 - `sbarchi-migranti/script/estrai.py`: il run del 07/12 è fallito nella validazione dei rimpatri: il PDF del 04/12 scrive «dal 1° gennaio al 2° dicembre 2026», con il «°» dopo il giorno, e la regex `PERIODO` non lo accettava, così `Fino_Al` restava vuoto su 6 righe. Ora `(\d{1,2})°?`. Rigenerata in locale l'estrazione in cache del 04/12 (cambiano solo le 6 date e le relative verifiche) e aggiunto il report del 04/12 ai CSV in `dati/`.
