@@ -7,7 +7,7 @@ Questo è un insieme di dati pubblicati nel contesto del progetto "[**Liberiamol
 Sono in formato `CSV`, con separatore `,` e con codifica `UTF-8`. Sono aggiornati in automatico due volte a settimana, il lunedì e il giovedì. Lo schema dei file è descritto nel [datapackage](italian-immigration-datapackage.json), in formato [Frictionless Data](https://specs.frictionlessdata.io/data-package/).
 
 <!-- ultimo-report -->
-Ultimo report incluso: **04/12/2026** (187 report dal 30/09/2019).
+Ultimo report incluso: **09/12/2026** (188 report dal 30/09/2019).
 <!-- /ultimo-report -->
 
 La fonte è il "[Cruscotto statistico giornaliero](https://libertaciviliimmigrazione.dlci.interno.gov.it/documentazione/dati-e-statistiche/cruscotto-statistico-giornaliero)" del Ministero dell'Interno.<br>
