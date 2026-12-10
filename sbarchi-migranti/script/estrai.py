@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["pdfplumber==0.11.10", "polars", "pointblank==1.1.1"]
+# dependencies = ["pdfplumber==0.11.10", "polars", "pointblank==1.1.1", "importlib-resources"]
 # ///
 """Estrae dai PDF del Cruscotto statistico giornaliero i dati di sbarchi per giorno,
 accoglienza per regione e nazionalità, li valida e scrive i CSV in dati/.

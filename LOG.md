@@ -1,3 +1,8 @@
+## 2026-12-10
+
+- `sbarchi-migranti/script/estrai.py`: il run del 10/12 è fallito su `import pointblank` (`ModuleNotFoundError: importlib_resources`). `pointblank==1.1.1` usa `importlib_resources` senza dichiararlo, e lo riceveva da `great-tables`, che dalla 1.3.0 (08/12) non lo porta più. Aggiunto `importlib-resources` alle dipendenze dello script. Il PDF del 09/12 e la sua estrazione erano già stati committati dal run, i CSV in `dati/` no.
+- Scioperi CGSSE: fallimenti del 07, 08 e 10/12 per timeout di connessione a cgsse.it anche via Tor, problema lato sito, nessuna modifica.
+
 ## 2026-12-09
 
 - `sbarchi-migranti/dati/README.md`: nella sezione «Rimpatri» aggiunta una nota su `forzati`, che riprende la voce del Cruscotto ministeriale e comprende anche le ottemperanze autonome. Per il 2025, secondo la tabella 4 del report ActionAid-Università di Bari «Espulsioni 2026», i 6.097 si dividono in 4.784 rimpatri forzati e 1.313 ottemperanze autonome. Verificato sul PDF del 04/12 (p. 8) e sul report (pp. 40-41 del PDF). Il CSV non cambia.
