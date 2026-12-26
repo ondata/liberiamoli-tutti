@@ -1,6 +1,7 @@
 ## 2026-12-26
 
 - `scioperi/scripts/mit.sh`: Action rossa dal 16/12 perché il sito MIT è cambiato e il vecchio indirizzo risponde 404 (segnalato da Andrea Bozzo, issue #15). Ora lo script legge `https://scioperi.mit.gov.it/scioperi` in GET, pagina per pagina, con `stato=all`: senza, il sito restituisce solo gli scioperi «In Programma». Aggiunto l'anno successivo. Se un anno ha oltre il 10% di righe in meno di quelle pubblicate, lo script fallisce senza toccare i dati. Confronto con i CSV del 15/12: 2025 identico (584 righe), 2026 stesse 539 righe con uno stato e una nota aggiornati dalla fonte, 2027 nuovo (33 righe). Tolto il fallback sul Worker `mit-post-proxy`, che inoltrava solo la vecchia POST.
+- `scioperi/scripts/mit.sh`: se uno dei campi letti non c'è più nella pagina (per esempio perché rinominato), lo script si ferma senza toccare i dati; prima la colonna sarebbe uscita vuota (segnalato da Andrea Bozzo, issue #15). I campi presenti ma vuoti restano validi.
 
 ## 2026-12-10
 

@@ -63,7 +63,7 @@ scarica_mit() {
           regione: ."@data-regione",
           provincia: ."@data-provincia",
           data_ricezione: ."@data-ricezione"
-        } | map_values((. // "") | gsub("^\\s+|\\s+$"; "") | if . == "" then null else . end)' >> "$output"
+        } | map_values(if . == null then error("campo assente nella pagina: il sito è cambiato") else . end | gsub("^\\s+|\\s+$"; "") | if . == "" then null else . end)' >> "$output"
     fi
 
     if [ "$righe" -lt "$PER_PAGE" ]; then
