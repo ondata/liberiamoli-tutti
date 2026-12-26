@@ -1,3 +1,7 @@
+## 2026-12-26
+
+- `scioperi/scripts/mit.sh`: Action rossa dal 16/12 perché il sito MIT è cambiato e il vecchio indirizzo risponde 404 (segnalato da Andrea Bozzo, issue #15). Ora lo script legge `https://scioperi.mit.gov.it/scioperi` in GET, pagina per pagina, con `stato=all`: senza, il sito restituisce solo gli scioperi «In Programma». Aggiunto l'anno successivo. Se un anno ha oltre il 10% di righe in meno di quelle pubblicate, lo script fallisce senza toccare i dati. Confronto con i CSV del 15/12: 2025 identico (584 righe), 2026 stesse 539 righe con uno stato e una nota aggiornati dalla fonte, 2027 nuovo (33 righe). Tolto il fallback sul Worker `mit-post-proxy`, che inoltrava solo la vecchia POST.
+
 ## 2026-12-10
 
 - `sbarchi-migranti/script/estrai.py`: il run del 10/12 è fallito su `import pointblank` (`ModuleNotFoundError: importlib_resources`). `pointblank==1.1.1` usa `importlib_resources` senza dichiararlo, e lo riceveva da `great-tables`, che dalla 1.3.0 (08/12) non lo porta più. Aggiunto `importlib-resources` alle dipendenze dello script. Il PDF del 09/12 e la sua estrazione erano già stati committati dal run, i CSV in `dati/` no.

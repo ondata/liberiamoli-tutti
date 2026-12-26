@@ -6,7 +6,7 @@ Qui vengono liberati i dati sugli **scioperi** in **Italia**. È un'idea di [Raf
 
 Sono queste due:
 
-- Scioperi dei trasporti, a cura del Ministero delle Infrastrutture e dei Trasporti <https://scioperi.mit.gov.it/mit2/public/scioperi/ricerca>
+- Scioperi dei trasporti, a cura del Ministero delle Infrastrutture e dei Trasporti <https://scioperi.mit.gov.it/scioperi>
 - "Calendario scioperi", a cura della Commissione di Garanzia Scioperi <https://www.cgsse.it/calendario-scioperi>
 
 La Commissione di Garanzia Scioperi è un'**autorità amministrative indipendente**, che svolge funzioni amministrative per conto dello Stato, garantendo l'applicazione della legge e la tutela dei diritti dei cittadini.
@@ -15,7 +15,7 @@ La Commissione di Garanzia Scioperi è un'**autorità amministrative indipendent
 
 Entrambi le fonti pubblicano i **dati** sugli **scioperi in formato HTML**, mentre le "**Linee Guida recanti regole tecniche per l'apertura dei dati e il riutilizzo dell'informazione del settore pubblico**" impongono con il [**requisito 2**](https://ondata.github.io/linee-guida-opendata/capitolo-4.html#req-2) che i dati siano pubblicati anche in formati aperti e strutturati, come CSV o JSON (ecc.), in **formati leggibili meccanicamente** e **facilmente riutilizzabili**.
 
-Il Ministero delle Infrastrutture e dei Trasporti pubblica anche le informazioni sugli scioperi come [feed `RSS`](https://scioperi.mit.gov.it/mit2/public/scioperi/rss), quindi in `XML`, quindi in un formato leggibile meccanicamente. Ma contiene soltanto circa gli ultimi 30 annunci sugli scioperi, quindi non è una serie temporale ampia. E inoltre nel *feed* i campi non sono nativamente distinti ma raggruppati in un uno solo. Ad esempio nel `title`, abbiamo la data, il settore, la rilevanza, la regione e la provincia:
+Il Ministero delle Infrastrutture e dei Trasporti pubblica anche le informazioni sugli scioperi come [feed `RSS`](https://scioperi.mit.gov.it/feed), quindi in `XML`, quindi in un formato leggibile meccanicamente. Ma contiene soltanto circa gli ultimi 30 annunci sugli scioperi, quindi non è una serie temporale ampia. E inoltre nel *feed* i campi non sono nativamente distinti ma raggruppati in un uno solo. Ad esempio nel `title`, abbiamo la data, il settore, la rilevanza, la regione e la provincia:
 
 ```xml
 <title>Data inizio: 26/07/2025 - Settore: Trasporto pubblico locale - Rilevanza: Territoriale - Regione: Sardegna - Provincia:  Tutte</title>
@@ -27,7 +27,7 @@ Il progetto include due script automatizzati per il download e l'elaborazione de
 
 ### Script MIT (`mit.sh`)
 
-[Questo script](scripts/mit.sh) scarica i dati degli scioperi dal sito del **Ministero delle Infrastrutture e dei Trasporti**. Effettua una ricerca automatica per l'anno corrente (2025), estrae i dati dalla tabella HTML utilizzando XPath e li converte in formato JSON. I dati vengono poi elaborati con Miller per standardizzare le date in formato ISO e ordinati cronologicamente. L'output finale viene salvato sia in formato JSONL che CSV.
+[Questo script](scripts/mit.sh) scarica i dati degli scioperi dal sito del **Ministero delle Infrastrutture e dei Trasporti**. Effettua una ricerca automatica per l'anno precedente, quello corrente e quello successivo, scorre tutte le pagine dei risultati, estrae i dati dalla tabella HTML utilizzando XPath e li converte in formato JSON. Se per un anno le righe scaricate sono oltre il 10% in meno di quelle già pubblicate, si ferma senza modificare i dati. I dati vengono poi elaborati con Miller per standardizzare le date in formato ISO e ordinati cronologicamente. L'output finale viene salvato sia in formato JSONL che CSV.
 
 ### Script CGSSE (`cgsse.sh`)
 
@@ -48,8 +48,8 @@ I dati vengono estratti da entrambe le fonti e standardizzati in formati CSV e J
 Per ogni output i dati sono resi disponibili in due formati:
 
 - MIT
-  - [`mit_data.csv`](data/mit/mit_data.csv) / [`mit_data.jsonl`](data/mit/mit_data.jsonl): aggregato di anno precedente e anno corrente
-  - `mit_data_<anno>.csv` / `mit_data_<anno>.jsonl`: un file per ciascuno dei due anni scaricati a ogni esecuzione
+  - [`mit_data.csv`](data/mit/mit_data.csv) / [`mit_data.jsonl`](data/mit/mit_data.jsonl): aggregato di anno precedente, corrente e successivo
+  - `mit_data_<anno>.csv` / `mit_data_<anno>.jsonl`: un file per ciascuno dei tre anni scaricati a ogni esecuzione (quello successivo solo se ci sono già scioperi proclamati)
   - [`mit_data_2022-2024.csv`](data/mit/mit_data_2022-2024.csv): archivio degli anni 2022-2024
 - CGSSE
   - [`cgsse_data.csv`](data/cgsse/cgsse_data.csv)
