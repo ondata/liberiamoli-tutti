@@ -1,3 +1,8 @@
+## 2026-12-28
+
+- `istituti_penitenziari`: corretta `data_aggiornamento`, che aveva giorno e mese scambiati (segnalato da Luca Longa). Lo script usava `date -d`, che legge `01/07/2025` come 7 gennaio. In `anagrafica.csv` e `data_aggiornamento.csv` la data ora è `2025-07-01` (era `2025-01-07`), verificata sulle 190 pagine HTML di origine. Gli altri valori non cambiano.
+- `istituti_penitenziari/data/storico/2024-12-09/`: ripubblicata la versione estratta il 2024-12-15 (commit `ec4a1994`), prima solo nella storia di git, con la data corretta da `2024-09-12` a `2024-12-09`. Data e capienza verificate su 6 schede del Web Archive con la stessa data.
+
 ## 2026-12-26
 
 - `scioperi/scripts/mit.sh`: Action rossa dal 16/12 perché il sito MIT è cambiato e il vecchio indirizzo risponde 404 (segnalato da Andrea Bozzo, issue #15). Ora lo script legge `https://scioperi.mit.gov.it/scioperi` in GET, pagina per pagina, con `stato=all`: senza, il sito restituisce solo gli scioperi «In Programma». Aggiunto l'anno successivo. Se un anno ha oltre il 10% di righe in meno di quelle pubblicate, lo script fallisce senza toccare i dati. Confronto con i CSV del 15/12: 2025 identico (584 righe), 2026 stesse 539 righe con uno stato e una nota aggiornati dalla fonte, 2027 nuovo (33 righe). Tolto il fallback sul Worker `mit-post-proxy`, che inoltrava solo la vecchia POST.

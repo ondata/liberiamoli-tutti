@@ -20,6 +20,13 @@ L'elenco dei dati è il seguente:
 - [Stanze](#stanze)
 - [Personale](#personale)
 
+### Versioni disponibili
+
+- `data/`: dati aggiornati al 1 luglio 2025;
+- [`data/storico/2024-12-09/`](../data/storico/2024-12-09/): dati aggiornati al 9 dicembre 2024, con gli stessi file.
+
+**Correzione del 28 dicembre 2026**: in precedenza `data_aggiornamento` aveva giorno e mese scambiati (`2025-01-07` invece di `2025-07-01`, `2024-09-12` invece di `2024-12-09`). Gli altri valori non sono cambiati.
+
 ### Anagrafica
 
 Il file è [`anagrafica.csv`](../data/anagrafica.csv) ed è quello con le principali informazioni anagrafiche.

@@ -157,8 +157,8 @@ for file in "${folder}"/../data/raw/*.html; do
   name=$(basename "${file}" .html)
 
   data=$(<"${file}" scrape -e '//h2[contains(text(), "dati aggiornati al")]/following-sibling::span[1]/text()')
-  # converti in formato ISO da dd/mm/yyyy
-  data=$(date -d "${data}" +%Y-%m-%d)
+  # converti in formato ISO da dd/mm/yyyy (date -d leggerebbe mm/dd/yyyy)
+  data=$(echo "${data}" | sed -E 's|^[[:space:]]*([0-9]{2})/([0-9]{2})/([0-9]{4})[[:space:]]*$|\3-\2-\1|')
   echo "{\"name\":\"${name}\",\"data\":\"${data}\"}" >>"${folder}"/tmp/data_aggiornamento.jsonl
 
 done
